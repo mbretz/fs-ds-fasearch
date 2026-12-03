@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { useHref, useNavigate } from 'react-router-dom';
 import { Link, Button, Separator } from 'ds';
 import { Phone } from 'icons';
 import type { Advisor, Location } from '../../data/locations';
@@ -524,6 +524,9 @@ function AdvisorHeroMobile({
   // `FAProfilePage/Mobile/LoggedIn/InquiryForm` frame (`1639:50445`).
   const scrollToFormHref = '#new-client-inquiry';
   const dedicatedInquiryHref = `/advisor/${advisor.id}/inquiry`;
+  // `useHref` prepends the router basename so the rendered `href` (new tab,
+  // middle-click) still resolves on a sub-path deploy; clicks go via `navigate`.
+  const dedicatedInquiryAnchorHref = useHref(dedicatedInquiryHref);
   const navigate = useNavigate();
   // Intercepts the dedicated-route variant of the link above the same way
   // `scrollToInquiryForm` below intercepts the same-page-anchor variant --
@@ -809,7 +812,10 @@ function AdvisorHeroMobile({
                     asChild
                     className="min-w-0 min-[500px]:hidden"
                   >
-                    <a href={dedicatedInquiryHref} onClick={navigateToInquiry}>
+                    <a
+                      href={dedicatedInquiryAnchorHref}
+                      onClick={navigateToInquiry}
+                    >
                       <Button.Label>New Client Inquiry</Button.Label>
                     </a>
                   </Button.Root>
@@ -1052,7 +1058,7 @@ function AdvisorHeroMobile({
             // own "Call" button above.
             primaryInert
             newClientInquiryHref={
-              showsNewClientInquiry ? dedicatedInquiryHref : undefined
+              showsNewClientInquiry ? dedicatedInquiryAnchorHref : undefined
             }
             onNewClientInquiryClick={navigateToInquiry}
             orientation="block"

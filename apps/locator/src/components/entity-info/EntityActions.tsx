@@ -42,6 +42,15 @@ export interface EntityActionsProps {
    * all).
    */
   primaryViewTransition?: boolean;
+  /**
+   * Renders `primaryHref` as a React Router `Link` with no view
+   * transition -- for in-app route destinations that don't carry a
+   * morphing portrait/name lockup (e.g. the Favorites comparator's
+   * "View Profile"). A plain `<a>` ignores the router's `basename`, so
+   * it 404s on the GitHub Pages deploy's sub-path. Implied by
+   * `primaryViewTransition`; ignored when `primaryInert` is set.
+   */
+  primaryRouterLink?: boolean;
   onPrimaryAction?: () => void;
   /**
    * Renders the secondary "New Client Inquiry" button when provided --
@@ -142,6 +151,7 @@ export function EntityActions({
   primaryHref,
   primaryInert = false,
   primaryViewTransition = false,
+  primaryRouterLink = false,
   onPrimaryAction,
   onNewClientInquiry,
   newClientInquiryHref,
@@ -191,10 +201,10 @@ export function EntityActions({
     </>
   );
   const primaryLink =
-    primaryViewTransition && !primaryInert ? (
+    (primaryViewTransition || primaryRouterLink) && !primaryInert ? (
       <Link
         to={primaryHref ?? '#'}
-        viewTransition
+        viewTransition={primaryViewTransition}
         state={{ scrollToTop: true }}
       >
         {primaryLinkContent}

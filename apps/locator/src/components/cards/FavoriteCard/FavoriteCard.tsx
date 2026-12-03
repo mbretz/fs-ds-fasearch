@@ -90,6 +90,7 @@ export function FavoriteCard({
   const primaryActionsProps = {
     primaryLabel: 'View Profile',
     primaryHref: `/advisor/${advisor.id}`,
+    primaryRouterLink: true,
     orientation: 'block' as const,
     // See `EntityActions`' own doc comment -- its default block-
     // orientation inset never actually shrinks in practice; this opts
