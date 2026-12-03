@@ -1,4 +1,4 @@
-import { Navigate, useNavigate, useParams } from 'react-router-dom';
+import { Navigate, useHref, useNavigate, useParams } from 'react-router-dom';
 import { LinkNavigation } from 'ds';
 import { findAdvisorById } from '../utils/findAdvisor';
 import { AdvisorHeroInert } from '../components/hero/AdvisorHeroInert';
@@ -20,6 +20,9 @@ export function AdvisorInquiry() {
   const { id } = useParams<{ id: string }>();
   const found = id ? findAdvisorById(id) : undefined;
   const navigate = useNavigate();
+  // `useHref` prepends the router basename so the rendered `href` (new tab,
+  // middle-click) still resolves on a sub-path deploy; clicks go via `navigate`.
+  const profileAnchorHref = useHref(`/advisor/${id}`);
 
   // Same `navigate(to, { viewTransition: true })` + direction-attribute
   // precedent as `AdvisorHero.tsx`'s own `navigateToInquiry` (see its
@@ -77,7 +80,7 @@ export function AdvisorInquiry() {
           Hero and the form, not inside either, since it's page-level
           navigation, not part of the Hero or the Contact Form. */}
       <LinkNavigation
-        href={`/advisor/${advisor.id}`}
+        href={profileAnchorHref}
         onClick={navigateBackToProfile}
         direction="previous"
         className="mx-[var(--density-layout-fixed-large)] mt-[var(--density-layout-fixed-large)]"

@@ -1,6 +1,6 @@
 import { Popover as PopoverPrimitive } from 'radix-ui';
 import { lightRoomyTokens } from 'tokens';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useHref, useLocation, useNavigate } from 'react-router-dom';
 import { Avatar, Button, Link } from 'ds';
 import { HelpQuestionMark } from 'icons';
 import { useSession } from '../../session/useSession';
@@ -38,6 +38,9 @@ export function ProspectPortalLite({
   const navigate = useNavigate();
   const location = useLocation();
   const favoritesHref = `/favorites?from=${encodeURIComponent(favoritesFromLabel)}`;
+  // `useHref` prepends the router basename so the rendered `href` (new tab,
+  // middle-click) still resolves on a sub-path deploy; clicks go via `navigate`.
+  const favoritesAnchorHref = useHref(favoritesHref);
 
   // Always client-side now (real full-reload `<a href>` behavior is
   // fully retired, per the user, 2026-09-25), but two different
@@ -184,7 +187,7 @@ export function ProspectPortalLite({
           {/* Real link now that `/favorites` exists -- unlike "Go to
               Prospect Portal." above, which still has nowhere real to go. */}
           <Link
-            href={favoritesHref}
+            href={favoritesAnchorHref}
             onClick={navigateToFavorites}
             className="text-[length:var(--semantic-content-nanocopy-font-size)] font-[number:var(--semantic-content-nanocopy-font-weight)] leading-[var(--semantic-content-nanocopy-line-height)]"
           >
